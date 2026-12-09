@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=820">
+<title>finais ~ LOVE ME, PLEASE.</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="pagina" data-aqui="finais.html">
+  <h1>~ finais ~</h1>
+  <p style="text-align:center">a demo tem <b>10 finais</b>. quantos você já achou?<br>
+    <span style="font-size:10px">(só os 4 primeiros estão liberados aqui. os outros... joga.)</span></p>
+  <div id="finais" style="text-align:center"></div>
+  <h2>dicas</h2>
+  <ul style="font-size:12px;line-height:1.7">
+    <li>responder rápido muda muita coisa.</li>
+    <li>nem tudo que está no mapa é seguro de visitar à noite.</li>
+    <li>olhe o celular dela. ou não.</li>
+    <li>alguns finais só aparecem se você <i>não</i> fizer nada.</li>
+    <li id="dica" style="color:#c00;display:none">não abra a geladeira.</li>
+  </ul>
+</div>
+<script src="comum.js"></script>
+<script>
+  const nomes=[["Visualizado","quando você para de responder."],["Testemunha","você viu o que não devia."],["Happy Together","pra sempre. pra sempre mesmo."],["Betrayal","ela descobriu."],["Só Meu"],["Run Away"],["Pega"],["No More Secrets"],["♥ secreto"],["Ponto Final"]];
+  const fz=document.getElementById("finais");
+  nomes.forEach(([n,d],i)=>{const e=document.createElement("span");e.className="final";
+    e.innerHTML=i<4?`<b>${i+1}</b>${n}<i>${d}</i>`:`<b>${i+1}</b>? ? ?<i>bloqueado</i>`;
+    if(i>=4)e.onclick=()=>{e.classList.add("glitch");e.querySelector("i").textContent="joga pra descobrir ♥";setTimeout(()=>e.classList.remove("glitch"),500)};
+    fz.appendChild(e)});
+  setTimeout(()=>document.getElementById("dica").style.display="list-item",12000);
+</script>
+</body>
+</html>

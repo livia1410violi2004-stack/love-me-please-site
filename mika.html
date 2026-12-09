@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=820">
+<title>quem é a Mika? ~ LOVE ME, PLEASE.</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="pagina" data-aqui="mika.html">
+  <h1>~ quem é a Mika? ~</h1>
+  <table><tr>
+    <td><img class="lq" id="foto" src="img/lq/mika_full.jpg" width="150" height="340" alt="Mika" style="border:3px ridge #ff66aa;background:#ffd6e8;object-fit:contain"></td>
+    <td style="padding-left:10px">
+      <table class="ficha" cellspacing="0" width="100%">
+        <tr><td>nome:</td><td>Mika</td></tr>
+        <tr><td>idade:</td><td>19 <span style="color:#bbb;font-size:9px">(desde 2005)</span></td></tr>
+        <tr><td>signo:</td><td>escorpião ♏</td></tr>
+        <tr><td>gosta de:</td><td>filmes de terror, contar coisas, você</td></tr>
+        <tr><td>não gosta de:</td><td>ser deixada no visualizado</td></tr>
+        <tr><td>comida favorita:</td><td id="comida">morango</td></tr>
+        <tr><td>hobby:</td><td>fotografia (principalmente de você)</td></tr>
+        <tr><td>mora com:</td><td>o pai <span style="color:#bbb;font-size:9px">(ele não sai do quarto)</span></td></tr>
+        <tr><td>status:</td><td><span style="color:green">● online</span></td></tr>
+      </table>
+    </td>
+  </tr></table>
+
+  <h2>sobre ela</h2>
+  <div class="caixa">
+    Mika é sua namorada. Ela é carinhosa, engraçada, assiste filme de terror rindo nas piores partes e sabe de cor todas as músicas que você já ouviu perto dela.<br><br>
+    Ela acorda cedo. Ela espera. Ela é ótima em esperar.<br><br>
+    Ela só fica um pouquinho estranha quando você demora pra responder.
+  </div>
+
+  <h2>humores (passa o mouse)</h2>
+  <div style="text-align:center" id="galeria"></div>
+
+  <h2>curiosidades</h2>
+  <ul style="font-size:12px;line-height:1.7">
+    <li>ela nunca aparece comendo na sua frente.</li>
+    <li>a geladeira da casa dela fica trancada.</li>
+    <li>ela sabe quantos passos tem da sua casa até a dela. de cor.</li>
+    <li>ela tem uma parede inteira de fotos. você está em todas.</li>
+  </ul>
+  <center><a class="btn grande rosa" href="download.html">💾 conhecer a Mika (baixar demo)</a></center>
+</div>
+<script src="comum.js"></script>
+<script>
+  const g=document.getElementById("galeria");
+  [["smile","feliz"],["happy","rindo"],["blush","vergonha"],["neutral","pensando"],["nervous","nervosa"],["sad","saudade"],["cry","chorando"],["blank","..."]].forEach(([f,l])=>{
+    const d=document.createElement("span");d.className="humor";
+    d.innerHTML=`<img class="lq" src="img/lq/mika_${f}.jpg" alt="" style="width:80px;height:100px"><br>${l}`;
+    d.onmouseenter=()=>{const im=d.querySelector("img");if(Math.random()<0.2){im.src="img/lq/mika_creepy.jpg";d.classList.add("glitch");
+      setTimeout(()=>{im.src=`img/lq/mika_${f}.jpg`;d.classList.remove("glitch")},400)}};
+    g.appendChild(d);
+  });
+  setTimeout(()=>{const c=document.getElementById("comida");c.textContent="você";setTimeout(()=>c.textContent="morango",300)},15000);
+</script>
+</body>
+</html>

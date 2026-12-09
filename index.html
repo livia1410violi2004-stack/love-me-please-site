@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=820">
+<title>~*~ LOVE ME, PLEASE. ~*~ site oficial da Mika ♥</title>
+<meta name="description" content="LOVE ME, PLEASE. — visual novel de romance, yandere e terror psicológico. Baixe a demo grátis do Capítulo 1 para PC.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="pagina" data-aqui="index.html">
+  <div class="recente" id="recente" style="display:none"></div>
+  <p style="text-align:center"><span class="arco" style="font-size:18px">~ oiii!! seja bem-vindo(a) ~</span><br>
+    <span class="pisca" style="color:red;font-weight:bold">NOVO!!</span> demo do capítulo 1 pra baixar de graça!!</p>
+
+  <table><tr>
+    <td><img class="lq" src="img/lq/mika_full.jpg" width="130" height="300" alt="Mika" style="border:3px ridge #ff66aa;background:#ffd6e8;object-fit:contain"></td>
+    <td style="padding-left:10px">
+      <div class="caixa">
+        Esse é o cantinho oficial de <b>LOVE ME, PLEASE.</b>, uma visual novel de romance, yandere e terror psicológico.<br><br>
+        Ela é carinhosa, engraçada e apaixonada por você. Ela conta os passos. Ela guarda tudo. Ela só quer que você responda.
+      </div>
+      <center>
+        <a class="btn grande rosa" href="download.html">💾 BAIXAR A DEMO</a><br>
+        <a class="btn" href="mika.html">quem é a Mika?</a>
+        <a class="btn" href="diario.html">ler o diário</a>
+      </center>
+    </td>
+  </tr></table>
+
+  <h2>novidades</h2>
+  <div class="caixa" style="font-size:12px">
+    <b>08/12</b> — <span class="pisca" style="color:red">NOVO</span> demo do capítulo 1 no ar!! 10 finais pra descobrir ♥<br>
+    <b>02/12</b> — coloquei a página de <a href="finais.html">finais</a>. só aparecem os 4 primeiros. os outros você tem que achar.<br>
+    <b>28/11</b> — o celular da Mika agora tem apps!! galeria, notas, câmera...<br>
+    <b>14/02/2005</b> — site no ar!! assinem o <a href="livro.html">livro de visitas</a> ♥
+  </div>
+
+  <h2>prints do jogo</h2>
+  <div class="fotos" style="text-align:center">
+    <img class="lq" src="img/lq/walk.jpg" alt="Mika de mãos dadas">
+    <img class="lq" src="img/lq/street.jpg" alt="A cidade">
+    <img class="lq" src="img/lq/window.jpg" alt="O quarto da Mika">
+    <img class="lq" src="img/lq/wall.jpg" alt="A parede" id="wallShot" style="filter:blur(4px)" title="clica se tiver coragem">
+  </div>
+
+  <h2>enquete</h2>
+  <div class="caixa">você responderia a Mika?<br>
+    <label><input type="radio" name="e"> sim ♥</label>
+    <label><input type="radio" name="e"> sim ♥♥</label>
+    <label><input type="radio" name="e" id="naoOpt"> não</label>
+    <span id="enqRes" style="color:#900;margin-left:8px"></span></div>
+</div>
+<script src="comum.js"></script>
+<script>
+  if(LMP_VISITAS>=2){const r=document.getElementById("recente");r.style.display="block";r.textContent="> você voltou. visita nº "+LMP_VISITAS+". eu contei."}
+  const w=document.getElementById("wallShot");w.onclick=()=>{w.style.filter="none";w.title="agora você viu."};
+  document.getElementById("naoOpt").onclick=()=>{document.getElementById("enqRes").textContent="essa opção não existe.";setTimeout(()=>{document.getElementById("naoOpt").checked=false},600)};
+</script>
+</body>
+</html>

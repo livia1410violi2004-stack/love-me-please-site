@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=820">
+<title>livro de visitas ~ LOVE ME, PLEASE.</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="pagina" data-aqui="livro.html">
+  <h1>~ livro de visitas ~</h1>
+  <div class="caixa">
+    <b>assine aqui!! ♥</b><br>
+    nome: <input class="txt" id="nome" maxlength="30" style="width:60%"><br>
+    mensagem:<br><textarea id="msg" rows="3" maxlength="200"></textarea><br>
+    <button class="btn" id="assinar">✎ assinar</button>
+  </div>
+  <table class="livro" width="100%" cellspacing="0" id="lista">
+    <tr><td><span class="quem">xX_dark_angel_Xx</span> <span class="data">12/03/2006</span><br>amei o site!!! a mika é mto fofa ♥ passa no meu flog</td></tr>
+    <tr><td><span class="quem">~*bruninha*~</span> <span class="data">20/04/2006</span><br>joguei e fiquei com medo de olhar o celular kkkkk</td></tr>
+    <tr><td><span class="quem">gabriel_m</span> <span class="data">02/02/2006</span><br>mika me liga. preciso falar com você antes de viajar</td></tr>
+    <tr><td><span class="quem">gabriel_m</span> <span class="data">04/02/2006</span><br>mika por favor abre a porta</td></tr>
+    <tr><td><span class="quem">mae_do_gabriel</span> <span class="data">25/12/2007</span><br>feliz natal filho. sei que você não vai ler aqui. responde a mãe</td></tr>
+    <tr><td><span class="quem">seu_antonio_sebo</span> <span class="data">09/12</span><br>moça, a senhora deixou o guarda-chuva na loja de novo. a gente fecha às 19h.</td></tr>
+    <tr><td><span class="quem">mika ♥</span> <span class="data" id="dataHoje">hoje</span><br>obrigada pela visita, <span id="nomeVisita">você</span>. eu vi que você entrou. eu sempre vejo.</td></tr>
+  </table>
+</div>
+<script src="comum.js"></script>
+<script>
+  document.getElementById("dataHoje").textContent=LMP_HOJE;
+  const salvo=localStorage.getItem("lmp_nome");if(salvo)document.getElementById("nomeVisita").textContent=salvo;
+  const lista=document.getElementById("lista");
+  function linha(q,d,t){const tr=document.createElement("tr");const td=document.createElement("td");
+    const a=document.createElement("span");a.className="quem";a.textContent=q;
+    const b=document.createElement("span");b.className="data";b.textContent=" "+d;
+    td.append(a,b,document.createElement("br"),document.createTextNode(t));tr.appendChild(td);lista.appendChild(tr)}
+  JSON.parse(localStorage.getItem("lmp_livro")||"[]").forEach(r=>linha(...r));
+  document.getElementById("assinar").onclick=()=>{
+    const n=document.getElementById("nome").value.trim(),m=document.getElementById("msg").value.trim();
+    if(!n||!m){alert("preenche tudo ♥");return}
+    const lv=JSON.parse(localStorage.getItem("lmp_livro")||"[]");lv.push([n,LMP_HOJE,m]);localStorage.setItem("lmp_livro",JSON.stringify(lv));
+    localStorage.setItem("lmp_nome",n);linha(n,LMP_HOJE,m);
+    setTimeout(()=>linha("mika ♥",LMP_HOJE,"oi, "+n+" ♥ agora eu sei seu nome."),1500);
+    document.getElementById("nome").value="";document.getElementById("msg").value="";
+  };
+</script>
+</body>
+</html>

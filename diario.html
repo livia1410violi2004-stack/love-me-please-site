@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=820">
+<title>diário da Mika ~ LOVE ME, PLEASE.</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="pagina" data-aqui="diario.html">
+  <h1>~ meu diário ♥ ~</h1>
+  <p style="text-align:center;font-size:11px">(não leia se você não for ele)</p>
+
+  <div class="caixa post"><span class="data">postado em 14/12 às 05:02 · humor: 💗 apaixonada</span><br>
+    <b>hoje é o NOSSO dia!!</b><br>acordei às cinco porque não consegui dormir de tanta felicidade. vou usar a blusa preta que ele gosta. praça do relógio, 11h. ele sempre se atrasa, mas tudo bem. eu espero. eu sou ótima em esperar.
+    <div class="data" style="margin-top:4px">3 comentários · <a href="livro.html">comentar</a></div></div>
+
+  <div class="caixa post"><span class="data">postado em 13/12 às 23:58 · humor: 🥰 boba</span><br>
+    <b>coisas que eu amo nele (parte 47)</b><br>o jeito que ele dorme de boca aberta. o cheiro do travesseiro dele. a marca de café na caneca azul. o barulho da chave na porta dele às 22h14, todo dia.
+    <div class="data" style="margin-top:4px">0 comentários</div></div>
+
+  <div class="caixa post"><span class="data">postado em 12/12 às 03:40 · humor: 🍽 com fome</span><br>
+    <b>insônia</b><br>acordei com fome de novo. comi gelo. não passou. nunca passa. meu pai dizia que eu comia errado. ele não diz mais nada.
+    <div class="data" style="margin-top:4px">0 comentários</div></div>
+
+  <div class="caixa post"><span class="data">postado em 10/12 às 16:20 · humor: 😤 irritada</span><br>
+    <b>aquela menina do sebo</b><br>ela riu de uma coisa que ele falou. riu alto. ficou mexendo no cabelo. eu fiquei do outro lado da rua o tempo todo. ela fecha a loja às 19h. sozinha.
+    <div class="data" style="margin-top:4px">0 comentários</div></div>
+
+  <div class="caixa post"><span class="data">postado em 03/02/2006 · humor: 💔</span><br>
+    <b>G.</b><br>ele disse que ia embora. pra outra cidade. eu disse tudo bem. <i>(este post foi editado 214 vezes)</i>
+    <div class="data" style="margin-top:4px">1 comentário · <span style="color:#c00">comentário removido</span></div></div>
+
+  <div class="caixa post" id="secreto" style="display:none;background:#000;color:#f36;border-color:#f36;font-family:'Courier New',monospace"><span class="data" style="color:#f36" id="dataSecreta"></span><br>
+    <b>pra você</b><br>eu sei que você está lendo. você leu tudo até aqui embaixo. ninguém faz isso. só quem se importa. obrigada. agora eu também vou ler você.</div>
+
+  <p style="text-align:center;font-size:10px">« posts mais antigos: <a href="404.html">2006</a> · <a href="404.html">2005</a> · <a href="gabriel.html">G.</a></p>
+</div>
+<script src="comum.js"></script>
+<script>
+  // quem rola até o fim descobre um post novo
+  let mostrou=false;
+  addEventListener("scroll",()=>{if(mostrou)return;if(innerHeight+scrollY>=document.body.scrollHeight-20){mostrou=true;
+    setTimeout(()=>{document.getElementById("dataSecreta").textContent="postado agora ("+LMP_HOJE+")";document.getElementById("secreto").style.display="block"},1200)}});
+</script>
+</body>
+</html>
